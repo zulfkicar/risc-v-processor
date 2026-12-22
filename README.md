@@ -1,5 +1,7 @@
 # RISC-V instruction lab
 
+**Semester Project · CE-222 Computer Organization and Assembly Language**
+
 Write a small RV32I program, set a breakpoint and see exactly which bits, registers and memory words explain the result. Step backward through a loop or a function call. Save your source and replay a trace offline.
 
 ## Run your own assembly
