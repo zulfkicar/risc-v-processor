@@ -1,7 +1,7 @@
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
-const {assemble, decode} = require('./rv32');
-const {initial, preview, example} = require('./machine');
+const {assemble, decode} = require('../src/rv32');
+const {initial, preview, example} = require('../src/machine');
 
 test('All signed I/S and even B offsets round trip', () => {
   for (let n = -2048; n < 2048; ++n) {

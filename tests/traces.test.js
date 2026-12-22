@@ -1,10 +1,10 @@
 'use strict';
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
-const {assemble} = require('./rv32');
-const {initial, preview, timeline, example} = require('./machine');
+const {assemble} = require('../src/rv32');
+const {initial, preview, timeline, example} = require('../src/machine');
 
-// Hand-derived from RV32I semantics and this lab's memory contract.
+// Hand-derived from RV32I semantics and this simulator's memory contract.
 // Each row lists PC, all nonzero registers and all nonzero words (byte keys).
 // Omitted cells MUST be zero. There is no encoder or execution logic here.
 function expected(steps, [pc, registers = {}, words = {}]) {

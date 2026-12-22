@@ -1,6 +1,6 @@
 'use strict';
 
-// Test-only RV32I model. Input is a list of tuples, never decoded lab output.
+// Test-only RV32I model. Input is a list of tuples, never decoded simulator output.
 // Keep reference data unsigned, use BigInt arithmetic and address memory by byte.
 const unsigned = value => BigInt.asUintN(32,value);
 const signed = value => BigInt.asIntN(32,value);
@@ -12,7 +12,7 @@ const funcs = {
   beq:'000', bne:'001', blt:'100', bge:'101', bltu:'110', bgeu:'111'
 };
 
-// Concatenate fields in diagram order, independently of the lab's masks.
+// Concatenate fields in diagram order, independently of the simulator's masks.
 function referenceWord([op,d,a,k]) {
   const f = funcs[op];
   const high = ['sub','sra','srai'].includes(op) ? '0100000' : '0000000';

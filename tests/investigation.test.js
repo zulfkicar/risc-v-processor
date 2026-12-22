@@ -2,13 +2,13 @@
 
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
-const {assemble} = require('./rv32');
-const {timeline, example, examples, runLimit} = require('./machine');
-const {replay} = require('./replay');
+const {assemble} = require('../src/rv32');
+const {timeline, example, examples, runLimit} = require('../src/machine');
+const {replay} = require('../tools/replay');
 const start = source => timeline(assemble(source));
 
 test('Portable sample replays exactly. Refuse changed steps, bad metadata and invalid words', () => {
-  const sample = structuredClone(require('./countdown.json'));
+  const sample = structuredClone(require('../examples/countdown.json'));
   assert.equal(replay(sample).pc,28);
   assert.throws(()=>replay({...sample,status:'paused'}),/metadata/);
   assert.throws(()=>replay({...sample,words:['addi x1,x0,1']}),/machine words/);

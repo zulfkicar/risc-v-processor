@@ -16,19 +16,37 @@ const RV = (() => {
   define('I',0x13,'addi - slti sltiu xori - ori andi');
   define('shift',0x13,'- slli - - - srli');
   define('shift',0x13,'- - - - - srai',32);
-  define('I',0x03,'- - lw');
-  define('S',0x23,'- - sw');
+  define('I',0x03,'lb lh lw - lbu lhu');
+  define('S',0x23,'sb sh sw');
   define('B',0x63,'beq bne - - blt bge bltu bgeu');
   define('U',0x37,'lui');
   define('U',0x17,'auipc');
   define('J',0x6f,'jal');
   define('I',0x67,'jalr');
+  const loads = new Set(['lb','lh','lw','lbu','lhu']);
+  const order = 'iorw';
+  function maskText(bits) {
+    return [...order].filter((_,i)=>bits & (8>>i)).join('') || '0';
+  }
+  function fenceMask(arg) {
+    if (arg === '0') return 0;
+    if (!/^i?o?r?w?$/i.test(arg) || !arg) fail('Expected fence flags in iorw order or 0.');
+    return [...arg.toLowerCase()].reduce((n,c)=>n | (8>>order.indexOf(c)),0);
+  }
   const byBits = new Map([...kinds].map(([op,{fixed}]) => [fixed,op]));
 
   function decode(word) {
     if (!Number.isInteger(word) || word < 0 || word > 0xffffffff) fail('Expected an unsigned 32-bit word.');
     const rd = (word >>> 7) & 31, rs1 = (word >>> 15) & 31, rs2 = (word >>> 20) & 31;
     const opcode = word & 127, f = (word >>> 12) & 7;
+    if (word === 0x73 || word === 0x100073) {
+      const op = word === 0x73 ? 'ecall' : 'ebreak';
+      return {word,op,text:op,format:'I'};
+    }
+    if (opcode === 15 && f === 0) {
+      const pred = maskText(word >> 24), succ = maskText(word >> 20);
+      return {word,op:'fence',format:'I',text:'fence ' + pred + ', ' + succ};
+    }
     const mask = [0x37,0x17,0x6f].includes(opcode) ? 127 :
       opcode === 0x33 || (opcode === 0x13 && [1,5].includes(f)) ? 0xfe00707f : 0x707f;
     const op = byBits.get(word & mask);
@@ -53,10 +71,10 @@ const RV = (() => {
     }
     if (format === 'S') {
       const imm = extend(((word >>> 25) << 5) | rd, 12);
-      return {...info, rs1, rs2, imm, text:'sw x' + rs2 + ', ' + imm + '(x' + rs1 + ')'};
+      return {...info, rs1, rs2, imm, text:op + ' x' + rs2 + ', ' + imm + '(x' + rs1 + ')'};
     }
     const imm = format === 'shift' ? rs2 : word >> 20;
-    const args = op === 'lw' || op === 'jalr' ? imm + '(x' + rs1 + ')' : 'x' + rs1 + ', ' + imm;
+    const args = loads.has(op) || op === 'jalr' ? imm + '(x' + rs1 + ')' : 'x' + rs1 + ', ' + imm;
     return {...info, format:'I', rd, rs1, imm, text:op + ' x' + rd + ', ' + args};
   }
 
@@ -91,6 +109,13 @@ const RV = (() => {
       if (args.length !== count || args.includes('')) fail(name + ' expects ' + count + ' operand(s), separated by commas.');
     };
     switch (op) {
+      case 'ecall': case 'ebreak':
+        need(0);
+        return [[op === 'ecall' ? 0x73 : 0x100073]];
+      case 'fence':
+        if (!args.length) return [[0x0ff0000f]];
+        need(2);
+        return [[(fenceMask(a)<<24) | (fenceMask(b)<<20) | 15]];
       case 'li': {
         need(2);
         const value = number(b, -2147483648, 4294967295) | 0;
@@ -121,7 +146,7 @@ const RV = (() => {
       if (op.startsWith('.')) fail('Unsupported directive “' + name + '”. Only .text and .globl/.global metadata are accepted.');
       fail('Unsupported instruction “' + name + '”. Check the supported operations in the editor.');
     }
-    if (op === 'lw' || op === 'sw' || (op === 'jalr' && args.length === 2)) {
+    if (loads.has(op) || kinds.get(op).format === 'S' || (op === 'jalr' && args.length === 2)) {
       need(2);
       const address = b.match(/^([^\s()]*)\s*\(\s*(\w+)\s*\)$/);
       if (!address) fail('Expected register, offset(base), for example lw a0, 4(sp).');
@@ -193,7 +218,7 @@ const RV = (() => {
       try {
         const expanded = expand(code);
         expanded.forEach((args,index) => {
-          if (rows.length >= 64) fail('This lab supports up to 64 machine instructions after expansion.');
+          if (rows.length >= 64) fail('This simulator supports up to 64 machine instructions after expansion.');
           const suffix = expanded.length > 1 ? ' [' + (index + 1) + '/2]' : '';
           rows.push({pc:rows.length * 4,line,original:original + suffix,code,args});
         });

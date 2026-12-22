@@ -3,104 +3,59 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>RISC-V instruction lab</title>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="rv32.js"></script>
-  <script defer src="machine.js"></script>
-  <script defer src="app.js"></script>
+  <title>RISC-V Processor</title>
+  <link rel="stylesheet" href="src/style.css">
+  <script defer src="src/rv32.js"></script>
+  <script defer src="src/machine.js"></script>
+  <script defer src="src/pipeline.js"></script>
+  <script defer src="src/datapath.js"></script>
+  <script defer src="src/app.js"></script>
 </head>
-<body>
+<body class="simple">
   <header><div class="wrap brand">
     <svg aria-hidden="true" viewBox="0 0 36 36" width="36" height="36"><rect width="36" height="36" fill="#006858" rx="9"/><path stroke="#fff" stroke-width="4" d="M9 10v16m6-16v10m6-10v16m6-16v6"/><path stroke="#baf888" stroke-width="4" d="M27 20v6"/></svg>
-    <strong>RISC-V instruction lab</strong><span>RV32I subset</span>
-    <button id="new">Write a program</button>
+    <strong>RISC-V Processor</strong>
   </div></header>
   <main class="wrap">
     <noscript>Enable JavaScript to use the visualiser.</noscript>
     <div class="toolbar">
-      <div><h1 id="title">Sum a countdown</h1><p id="subtitle"></p></div>
       <div class="controls">
-        <button id="reset"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9a7 7 0 1 1 1 5M3 3v6h6"/></svg>Reset</button>
-        <button id="back"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4v12m12-12L8 10l8 6z"/></svg>Step back</button>
+        <button id="assembleNow" class="primary">Assemble</button>
+        <button id="run">Execute all</button>
         <button id="step" class="primary"><span id="forward">Step</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 4v12M4 4l8 6-8 6z"/></svg></button>
-        <button id="run" aria-describedby="guide">Run</button>
+        <button id="reset"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9a7 7 0 1 1 1 5M3 3v6h6"/></svg>Reset</button>
+        <button id="blocks" aria-expanded="false" aria-controls="processor">Show processor</button>
       </div>
     </div>
-    <p id="live" class="sr" role="status"></p>
     <p id="stop" role="status" hidden></p>
-    <section class="encoding">
-      <div class="row"><h2 id="phase" tabindex="-1">Next instruction</h2><span id="format"></span></div>
-      <div class="row translation"><code id="decoded"></code><code id="word"></code></div>
-      <div id="bits" aria-label="Instruction fields from bit 31 to bit 0"></div>
-      <p id="sign"></p>
+    <section id="processor" hidden class="board" aria-label="Processor datapath">
+      <div class="rack">
+        <div class="modes"><button id="single" aria-pressed="true">Single-cycle</button><button id="pipe" aria-pressed="false">Five-stage pipeline</button></div>
+        <span id="metrics"></span>
+        <div class="tools"><button id="play">▶ Play</button>
+          <select id="speed" aria-label="Playback speed"><option value="1600">0.5×</option><option value="800" selected>1×</option><option value="400">2×</option><option value="160">5×</option></select>
+          </div>
+      </div>
+      <div class="canvas" role="region" aria-label="Active processor blocks">
+        <div id="drawing"></div>
+      </div>
+      <div id="signal" role="status"></div>
     </section>
-    <div class="panels">
-      <section>
-        <div class="row panel-head"><h2>Program <small>PC in bytes</small></h2><button id="edit">Edit &amp; examples</button></div>
-        <div class="listing" id="listing" role="region" aria-label="Program listing" tabindex="0"></div>
-        <p id="guide">Select a PC to toggle a breakpoint. Run stops at the next hit or after 256 steps.</p>
-      </section>
-      <section>
-        <div class="row panel-head"><h2 id="stateTitle">Step preview</h2><span id="count"></span></div>
-        <p id="note"></p>
-        <p id="fault" role="alert" hidden></p>
-        <table id="state" aria-labelledby="stateTitle">
-          <thead><tr><th scope="col">State</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
-          <tbody id="values"></tbody>
-        </table>
-        <p class="hint" id="hint"></p>
-      </section>
+    <div id="workspace">
+      <div class="leftpane">
+        <section class="assembly">
+          <div class="bar"><h2><label for="draft">Assembly code</label></h2><select id="presets" aria-label="Load example"><option value="">Examples</option></select></div>
+          <textarea id="draft" spellcheck="false" wrap="off" autocapitalize="off" aria-describedby="feedback"></textarea>
+        </section>
+        <section class="output">
+          <div class="bar"><h2>Output</h2><code id="pc"></code></div>
+          <p id="feedback" role="status"></p>
+          <div id="words" tabindex="0"></div>
+        </section>
+      </div>
+      <section><div class="bar"><h2>Registers</h2><code>x0 – x31</code></div><div id="registers"></div></section>
+      <section><div class="bar"><h2>Memory</h2><select id="base" aria-label="Number format"><option value="hex">Hex</option><option value="dec">Decimal</option></select></div><div id="ram" tabindex="0"></div></section>
     </div>
-    <section class="trace" aria-labelledby="traceHeading">
-      <div class="row panel-head">
-        <h2 id="traceHeading">Execution trace <small id="position"></small></h2>
-        <div class="tools">
-          <select id="filter" aria-label="Filter trace">
-            <option value="all">All steps</option>
-            <option value="bne">Branches &amp; jumps</option>
-            <option value="memory">Memory</option>
-          </select>
-          <button id="latest">Latest</button>
-          <button id="download">Export JSON</button>
-        </div>
-      </div>
-      <p class="hint" id="traceHint"></p>
-      <div id="events"></div>
-      <div id="pager" hidden><button id="earlier">Earlier</button><span id="range"></span><button id="later">Later</button></div>
-      <p class="hint">Export includes program words and steps through your current position. Comments and labels stay out.</p>
-    </section>
-    <footer><span>Modern reconstruction</span><span>RV32I subset · 31 instructions · Local only</span></footer>
   </main>
-  <dialog aria-labelledby="editTitle">
-    <form id="editor">
-      <div class="row">
-        <h2 id="editTitle">Edit source</h2>
-        <div class="tools">
-          <input id="sourceFile" type="file" accept=".s,.S,.asm,.txt,text/plain" hidden>
-          <button type="button" id="openSource">Open file</button>
-          <button type="button" id="saveSource">Save .s</button>
-        </div>
-      </div>
-      <label for="source">Write or paste assembly or 0x machine words. Files stay on this device.</label>
-      <textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off" rows="11" autofocus aria-describedby="syntax error" placeholder="li a0, 7&#10;addi a1, a0, -2&#10;sw a1, 64(zero)"></textarea>
-      <p id="error" role="alert"></p>
-      <details>
-        <summary>Supported instructions and syntax</summary>
-        <p id="syntax">Use x0–x31 or ABI names, decimal, hex or binary integers, # comments, named labels or 1b / 1f. PC starts at 0. Use aligned word addresses 0–252. Up to 64 words and 8192 characters.</p>
-        <p>ADD, SUB, AND, OR, XOR, SLT, SLTU, SLL, SRL, SRA. Immediate forms: ADDI, ANDI, ORI, XORI, SLTI, SLTIU, SLLI, SRLI, SRAI. Also LUI, AUIPC, LW, SW, BEQ, BNE, BLT, BGE, BLTU, BGEU, JAL and JALR.</p>
-        <p>Aliases include li, mv, neg, not, nop, j, jr, ret, beqz and bnez. Use .text and .globl for code only. No data sections, system calls or multiplication.</p>
-      </details>
-      <div class="tools">
-        <select id="examples" aria-label="Choose an example"></select>
-        <button type="button" id="example">Load example</button>
-      </div>
-      <p id="editEffect">Unchanged source keeps your run.</p>
-      <div class="controls">
-        <button type="button" id="cancel">Cancel</button>
-        <button class="primary">Assemble</button>
-      </div>
-    </form>
-  </dialog>
 </body>
 </html>
-

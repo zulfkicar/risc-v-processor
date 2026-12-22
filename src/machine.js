@@ -29,7 +29,8 @@ lw x3, 2(x1)`},
       lesson:'Run to the limit. Which register should the loop decrement?',
       source:`addi x1, x0, 3
 loop: addi x2, x2, -1
-bne x1, x0, loop`}
+bne x1, x0, loop`},
+    {title:'Load-use hazard',lesson:'Follow x2 from memory to the dependent ADD.',source:'li x1, -1\nsb x1, 3(zero)\nlbu x2, 3(zero)\nadd x3, x2, x1\nsh x3, 6(zero)\nfence rw, rw\nlh x4, 6(zero)'}
   ];
   const runLimit = 256;
 
@@ -67,6 +68,17 @@ bne x1, x0, loop`}
     }
   }
 
+  const widths = {lb:1,lbu:1,sb:1,lh:2,lhu:2,sh:2,lw:4,sw:4};
+  function access(mem,op,address,data) {
+    const size = widths[op], name = ['','Byte','Halfword','','Word'][size];
+    if (address % size) throw new StepFault(name + ' address ' + address + ' must be aligned to ' + size + ' bytes.');
+    if (address + size > mem.byteLength) throw new StepFault(name + ' address ' + address + ' is outside data memory (0–255).');
+    const view = new DataView(mem.buffer,mem.byteOffset,mem.byteLength);
+    const type = (op.endsWith('u') ? 'Uint' : 'Int') + size*8;
+    if (op.startsWith('s')) view['set'+type](address,data,true);
+    return view['get'+type](address,true);
+  }
+
   // A preview is a complete new state. Only Step commits it.
   function preview(program, before) {
     const {pc, regs, mem, steps} = before;
@@ -96,17 +108,15 @@ bne x1, x0, loop`}
     } else if (op === 'lui' || op === 'auipc') {
       value = ((imm << 12) + (op === 'auipc' ? pc : 0)) | 0;
       note = (op === 'auipc' ? 'PC ' + pc + ' + ' : '') + '(' + imm + ' << 12) → ' + value;
-    } else if (op === 'sw' || op === 'lw') {
+    } else if (widths[op]) {
       address = (a + imm) >>> 0;
-      if (address % 4) throw new StepFault('Word address ' + address + ' must be aligned to 4 bytes.');
-      if (address >= mem.byteLength) throw new StepFault('Word address ' + address + ' is outside data memory (0–255).');
-      if (op === 'sw') {
-        after.mem[address / 4] = b;
-        note = `Store ${b} at byte address ${address}.`;
-      } else {
-        value = mem[address / 4];
-        note = `Load ${value} from byte address ${address}.`;
-      }
+      value = access(after.mem,op,address,b);
+      note = inst.format === 'S' ? `Store ${value} at byte address ${address}.` :
+        `Load ${value} from byte address ${address}.`;
+    } else if (op === 'fence') {
+      note = 'Fence · all earlier accesses are ordered before later accesses.';
+    } else if (op === 'ecall' || op === 'ebreak') {
+      throw new StepFault(op === 'ecall' ? 'ECALL · Environment call trap.' : 'EBREAK · Breakpoint trap.');
     } else {
       const [left,symbol,right,result] = calculate(op,a,imm ?? b);
       value = result | 0;
@@ -115,7 +125,7 @@ bne x1, x0, loop`}
     }
     if (rd === 0) note += ' · x0 ignores the write.';
     else if (rd !== undefined) after.regs[rd] = value;
-    return {before, after, inst, note, address, taken};
+    return {before, after, inst, note, address, taken, value};
   }
 
   // Each committed transition owns its before/after states. Replaying an
@@ -178,7 +188,7 @@ bne x1, x0, loop`}
             if (!inst.rd) row.register.discarded = true;
           }
           if (address !== undefined) {
-            row.memory = {address, before:before.mem[address / 4], after:after.mem[address / 4]};
+            row.memory = {address, before:before.mem[address >>> 2], after:after.mem[address >>> 2]};
           }
           return row;
         });
@@ -189,6 +199,6 @@ bne x1, x0, loop`}
     };
   }
 
-  return {initial, preview, timeline, example, examples, runLimit};
+  return {access, widths, StepFault, initial, preview, timeline, example, examples, runLimit};
 })();
 if (typeof module !== 'undefined') module.exports = Machine;

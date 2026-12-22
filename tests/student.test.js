@@ -4,9 +4,9 @@ const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const {readFileSync} = require('node:fs');
 const {join} = require('node:path');
-const {assemble,decode,abi} = require('./rv32');
-const {timeline} = require('./machine');
-const {replay} = require('./replay');
+const {assemble,decode,abi} = require('../src/rv32');
+const {timeline} = require('../src/machine');
+const {replay} = require('../tools/replay');
 
 function finish(source) {
   const p = assemble(source);
@@ -18,7 +18,7 @@ function finish(source) {
 }
 
 test('Student source scenarios from the original paste audit', () => {
-  const gcd = finish(readFileSync(join(__dirname,'gcd.s'),'utf8'));
+  const gcd = finish(readFileSync(join(__dirname,'../examples/gcd.s'),'utf8'));
   assert.equal(gcd.mem[0],6);
   assert.equal(gcd.regs[10],6);
   assert.equal(gcd.regs[11],6);
@@ -66,7 +66,7 @@ test('Signed and unsigned comparisons, call and return, JALR aliasing and alignm
 });
 
 test('Refuse unsupported features and malformed programs, including reserved shift encodings', () => {
-  for (const invalid of ['.data','.word 1','.section .text','ecall','mul a0,a1,a2','la t0,buffer','call f','ret a0','j',
+  for (const invalid of ['.data','.word 1','.section .text','ecall x1','mul a0,a1,a2','la t0,buffer','call f','ret a0','j',
     'li a0,4294967296','li a0,-2147483649','slli a0,a0,32','srli a0,a0,-1','jal 3','jal x1,1048576','jalr x1,foo',
     'j 1f','j 1b','beqz x1,Loop','add t7,a0,a1','addi x1,x1,0xfff','lui x1,0x100000','0x02001013',
     '0x42005013','0xFFFFFFFF','nop; nop','add a0 a1 a2','subi a0,a1,1','xor a1,a2,','mv x1,x2,x3']) {

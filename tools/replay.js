@@ -3,8 +3,8 @@
 // Replay the exported words only. Do not treat text in the trace as code.
 const {isDeepStrictEqual} = require('node:util');
 const {readFileSync} = require('node:fs');
-const {assemble} = require('./rv32');
-const {timeline} = require('./machine');
+const {assemble} = require('../src/rv32');
+const {timeline} = require('../src/machine');
 
 function replay(trace) {
   if (trace?.version !== 1 || !Array.isArray(trace.steps) || !Array.isArray(trace.words) ||
@@ -26,7 +26,7 @@ function replay(trace) {
 
 if (require.main === module) {
   try {
-    if (process.argv.length !== 3) throw new Error('Usage: node replay.js trace.json');
+    if (process.argv.length !== 3) throw new Error('Usage: node tools/replay.js trace.json');
     const result = replay(JSON.parse(readFileSync(process.argv[2], 'utf8')));
     console.log(`Matched ${result.steps.length} steps · ${result.status} · PC ${result.pc}`);
   } catch (error) {

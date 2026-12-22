@@ -1,8 +1,10 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { assemble, decode } = require('./rv32.js');
+const { assemble, decode } = require('../src/rv32.js');
 
-// Numerical fixtures from LLVM 18.1.8 MC, rv32i-valid.s (see README).
+// Numerical fixtures from LLVM MC 18.1.8, Apache-2.0 WITH LLVM-exception.
+// https://github.com/llvm/llvm-project/blob/llvmorg-18.1.8/llvm/test/MC/RISCV/rv32i-valid.s
+// https://github.com/llvm/llvm-project/blob/llvmorg-18.1.8/llvm/LICENSE.TXT
 // Reversed byte order for display, converted ABI registers to numeric names.
 for (const [word, asm] of [
   [0x00210093, 'addi x1, x2, 2'],

@@ -3,9 +3,9 @@
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const {model,referenceWord} = require('./reference');
-const {assemble} = require('./rv32');
-const {timeline} = require('./machine');
-const {replay} = require('./replay');
+const {assemble} = require('../src/rv32');
+const {timeline} = require('../src/machine');
+const {replay} = require('../tools/replay');
 
 const r = 'add sub sll slt sltu xor srl sra or and'.split(' ');
 const i = 'addi slti sltiu xori ori andi slli srli srai'.split(' ');
@@ -58,6 +58,7 @@ test('512 bounded programs match a separate field encoder and BigInt execution m
     const tuples = generate(seed);
     const program = assemble(tuples.map(render).join('\n'));
     const expected = model(tuples);
+    const pipeline = require('../src/pipeline').create(program);
     const actual = timeline(program);
     const context = 'seed ' + seed;
     tuples.forEach((tuple,index) => {
@@ -77,9 +78,16 @@ test('512 bounded programs match a separate field encoder and BigInt execution m
       assert.ok(actual.step(),detail);
       const after = actual.frame.current;
       assert.deepEqual({pc:after.pc,regs:[...after.regs],mem:[...after.mem]},expected.snapshot(),detail);
+      while(pipeline.state.steps < after.steps) {
+        assert.ok(pipeline.step() && pipeline.state.cycle < 300,detail);
+      }
+      assert.equal(pipeline.state.pc,after.pc,detail);
+      assert.deepEqual(pipeline.state.regs,after.regs,detail);
       total++;
     }
     assert.equal(expected.snapshot().pc,tuples.length*4,context);
+    assert.ok(pipeline.stopped,context);
+    assert.deepEqual(pipeline.state.mem,actual.frame.current.mem,context);
     const exported = actual.exportTrace();
     assert.equal(replay(exported).steps.length,actual.length);
     const pivot = seed % actual.length;

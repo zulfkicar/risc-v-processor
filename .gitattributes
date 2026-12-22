@@ -1,6 +1,3 @@
 * text=auto eol=lf
 *.png binary
-*.npz binary
-*.csv -text
 *.json -text
-*.ipynb -text
