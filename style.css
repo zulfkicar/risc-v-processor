@@ -1,0 +1,182 @@
+* { box-sizing:border-box }
+:root {
+  --ink:#172c2b; --muted:#506461; --accent:#006858; --rule:#d4ddd8;
+  --mono:Consolas,"Liberation Mono",monospace;
+  color:var(--ink); background:#f6f6f1; font:15px/1.45 "Segoe UI",system-ui,sans-serif;
+}
+body,h1,h2,p { margin:0 }
+.wrap { width:min(1096px,94%); margin:auto }
+header { border-bottom:1px solid var(--rule); background:white }
+.brand,.row,.toolbar,.controls,button,footer { display:flex; align-items:center; gap:12px }
+.brand { min-height:68px; font-size:18px; letter-spacing:-.4px }
+.brand span,#format,#count { font:14px var(--mono); color:var(--muted); margin-left:auto; letter-spacing:0 }
+.row,.toolbar,footer { justify-content:space-between }
+.toolbar { margin:26px 0 20px; flex-wrap:wrap }
+h1 { font-size:28px; line-height:1.25; letter-spacing:-1px; margin-bottom:5px }
+h2 { font-size:18px; line-height:1.3; letter-spacing:-.4px }
+h2 small { margin-left:6px; font:13px var(--mono); color:var(--muted); letter-spacing:0 }
+p,footer { color:var(--muted) }
+.controls { gap:8px }
+button {
+  justify-content:center; gap:7px; min-height:44px; padding:0 15px; border:1px solid #b9c9c3;
+  background:white; border-radius:8px; font:600 14px "Segoe UI",system-ui,sans-serif; color:var(--ink); cursor:pointer;
+}
+button svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round }
+button:disabled { opacity:.52; cursor:default }
+button:hover:enabled { background:#edf4ef; border-color:var(--accent) }
+button.primary { color:white; background:var(--accent); border-color:var(--accent); padding:0 24px }
+button.primary:hover:enabled { background:#005044 }
+:focus-visible { outline:3px solid #214ac8; outline-offset:3px }
+section,dialog { background:white; border:1px solid var(--rule); border-radius:14px; min-width:0 }
+.encoding { padding:19px 24px }
+#phase { color:var(--muted); font-size:14px; letter-spacing:0 }
+#phase:focus-visible { outline:none; color:var(--accent) }
+code { font-family:var(--mono) }
+.translation { flex-wrap:wrap; gap:4px; margin:6px 0 16px; font-size:23px; font-weight:700 }
+#word { color:var(--accent); font-size:20px }
+#bits { display:flex; flex-wrap:wrap; gap:4px; font-family:var(--mono) }
+#bits div { text-align:center; padding:9px 10px; border-radius:6px }
+#bits code { display:block; font-weight:bold; font-size:20px; letter-spacing:.09em; margin:3px 0 }
+#bits small { font-size:12px }
+#bits b { font-size:14px }
+.imm { background:#ffe8bb; color:#633b00 }
+.rs1 { background:#dceafb; color:#174681 }
+.rs2 { background:#fce0dc; color:#862f28 }
+.rd { background:#c8f2e2; color:#005443 }
+.funct3,.funct7 { background:#e8e4fc; color:#4e3985 }
+.opcode { background:#e4eae9; color:#293f42 }
+#sign { margin-top:14px; font:14px/1.5 var(--mono); overflow-wrap:anywhere }
+.panels { display:grid; grid-template-columns:1fr 1.12fr; gap:16px; margin-top:16px }
+.panel-head { min-height:66px; padding:10px 22px; border-bottom:1px solid var(--rule) }
+#edit { color:var(--accent); border:0; padding:0 8px; margin-right:-8px }
+.listing { position:relative; max-height:360px; overflow:auto; padding:8px 0; font:16px/1.5 var(--mono); border-radius:0 0 13px 13px }
+.listing div { display:grid; grid-template-columns:22px 50px 1fr; padding:9px 16px; border-left:4px solid transparent; overflow-wrap:anywhere }
+.listing span { color:var(--muted); font-size:14px; align-self:center }
+.listing .active { border-color:var(--accent); background:#e1f5eb; font-weight:bold; color:#005044 }
+.active span { color:var(--accent) }
+#note,#fault { margin:14px 22px; font:600 15px/1.5 var(--mono) }
+#fault,#error { color:#982f25; overflow-wrap:anywhere }
+table { width:100%; border-collapse:collapse; table-layout:fixed; font:15px/1.45 var(--mono) }
+th,td { padding:7px 22px; text-align:right; overflow-wrap:anywhere }
+th:first-child { text-align:left; width:28% }
+thead { background:#f4f7f6; color:var(--muted); font:600 13px "Segoe UI",system-ui,sans-serif }
+tbody tr { border-bottom:1px solid #e7ece9 }
+.change td:last-child { font-weight:bold; color:var(--accent) }
+.hint { font-size:13px; margin:14px 22px }
+footer { padding:18px 0 26px; flex-wrap:wrap; font-size:13px }
+dialog { color:var(--ink); width:min(94%,540px); padding:24px }
+dialog::backdrop { background:#12312f66 }
+form { display:grid; gap:14px; font-size:14px }
+textarea { font:16px/1.5 var(--mono); border:1px solid var(--muted); border-radius:6px; padding:10px; resize:vertical; width:100% }
+#error:empty { display:none }
+#editEffect { font-weight:600; color:var(--ink) }
+textarea[aria-invalid] { border-color:#982f25 }
+#example { margin-right:auto }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+@media(max-width:950px){
+  #bits code { font-size:17px }
+  #bits div { padding:8px 6px }
+  .listing { font-size:15px }
+  th,td { padding:7px 12px }
+}
+@media(max-width:800px){
+  html { scroll-padding-top:68px }
+  .panels { grid-template-columns:1fr }
+  .toolbar { margin:16px 0 }
+  .encoding,dialog { padding:16px }
+  .listing div { padding:5px 10px; grid-template-columns:20px 40px 1fr }
+  .panel-head { min-height:54px; padding:5px 14px }
+  .listing { max-height:102px; padding:0 }
+  .hint,#note,#fault { margin:12px 14px }
+  .brand { min-height:56px; gap:8px; font-size:16px }
+  .brand svg { width:28px }
+  .brand span { font-size:12px }
+  #bits code { font-size:16px }
+  #bits b { font-size:13px }
+  .translation { font-size:18px; margin:4px 0 12px }
+  #word { font-size:16px }
+  h1 { font-size:24px }
+  #subtitle,#sign { font-size:13px }
+  .controls { flex-wrap:wrap; width:100%; gap:6px }
+  .controls button { padding:0 7px; flex:auto }
+  .toolbar { display:contents }
+  .toolbar > div:first-child { margin-top:14px }
+  .toolbar .controls { position:sticky; top:0; z-index:1; padding:10px 0; background:#f6f6f1 }
+  footer { gap:4px }
+}
+@media(max-width:420px){
+  .brand { flex-wrap:wrap; line-height:1.1 }
+  .brand span { font-size:11px }
+  .encoding { padding:12px }
+  #bits div { padding:5px 4px }
+  .controls button { font-size:13px }
+  th,td { padding:7px 5px; font-size:13px }
+  button svg { width:15px }
+  #count { font-size:12px }
+  h2 small { font-size:11px; margin-left:3px }
+  .panel-head { gap:4px }
+  #note,#fault { font-size:14px; text-wrap:balance }
+  dialog { padding:12px }
+  form { gap:10px }
+  textarea { min-width:0; max-height:32vh }
+}
+
+#run { color:var(--accent); border-color:var(--accent) }
+#new { margin-left:8px; color:var(--accent); border-color:var(--accent) }
+#editor { grid-template-columns:minmax(0,1fr); gap:10px }
+#editor .row { flex-wrap:wrap; gap:6px }
+#editor details { color:var(--muted) }
+#editor summary { cursor:pointer; color:var(--accent); font-weight:600 }
+#editor details p { margin:6px 0 }
+#editor textarea { tab-size:4; max-height:35vh }
+#editor .controls { position:sticky; bottom:0; padding:6px 0; background:white }
+@media(max-width:620px) {
+  .brand span { display:none }
+  #new { margin-left:auto; padding:0 8px; font-size:13px }
+}
+@media(max-width:360px) {
+  .brand { font-size:14px; gap:4px }
+  #new { padding:0 5px; font-size:12px }
+}
+#stop { margin:0 0 12px; padding:8px 14px; background:#e1f5eb; color:#005044; border-left:4px solid var(--accent); font-weight:600 }
+.listing div { grid-template-columns:20px 69px minmax(0,1fr); align-items:center; padding:2px 12px }
+.address { min-height:36px; justify-self:start; gap:6px; padding:0 6px; font:14px var(--mono); background:transparent; color:var(--muted); border:1px solid transparent }
+.address::before { content:''; width:9px; height:9px; border:1px solid currentColor; border-radius:50% }
+.address[aria-pressed=true] { background:#fce0dc; color:#862f28; border-color:#e7aaa1 }
+.address[aria-pressed=true]::before { background:currentColor }
+#guide { border-top:1px solid var(--rule); padding:12px 18px; font-size:13px }
+.tools, #pager:not([hidden]) { display:flex; flex-wrap:wrap; align-items:center; gap:8px }
+.tools select { min-height:44px; max-width:100%; border:1px solid #b9c9c3; border-radius:8px; background:white; color:var(--ink); font:inherit; padding:0 8px }
+#examples { flex:1; min-width:0 }
+form .controls { justify-content:end }
+.trace { margin-top:16px }
+.trace .panel-head { flex-wrap:wrap }
+.event { width:100%; display:grid; grid-template-columns:55px 145px 210px 1fr 54px; border:0; border-top:1px solid var(--rule); border-radius:0; text-align:left; padding:10px 22px; font-weight:400; overflow-wrap:anywhere }
+.event strong { color:var(--accent) }
+.event small { justify-self:end; font-weight:600 }
+.event[aria-current] { background:#e1f5eb }
+.event:focus-visible { outline-offset:-3px }
+#pager { border-top:1px solid var(--rule); padding:12px 16px 0; justify-content:center; font-size:14px }
+@media(max-width:950px) {
+  .event { grid-template-columns:42px 112px 178px 1fr 36px; padding:10px 12px }
+}
+@media(max-width:800px) {
+  .listing { max-height:200px }
+  .listing div { grid-template-columns:16px 62px minmax(0,1fr); padding:2px 6px }
+  .address { padding:0 3px }
+  #guide { padding:10px 12px }
+  .trace .panel-head { padding:10px 12px; gap:8px }
+  .event { grid-template-columns:40px minmax(0,1fr) 40px; gap:4px }
+  .event code:nth-child(3), .event span { grid-column:1 / -1 }
+  .event small { grid-column:3; grid-row:1 }
+  .tools { font-size:13px; gap:5px }
+  .tools button, .tools select { padding:0 6px; font-size:13px }
+}
+@media(max-width:420px) {
+  .toolbar .controls button { padding:0 5px; gap:4px }
+  .toolbar .controls svg { display:none }
+  .listing { font-size:14px }
+  .tools button, .tools select { font-size:12px; padding:0 4px }
+  #examples { flex-basis:100% }
+  #example { width:100% }
+}
