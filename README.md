@@ -2,7 +2,9 @@
 
 **Semester Project · CE-222 Computer Organization and Assembly Language**
 
-Write a small RV32I program, set a breakpoint and see exactly which bits, registers and memory words explain the result. Step backward through a loop or a function call. Save your source and replay a trace offline.
+When a loop gives the wrong answer, the final register values rarely tell you where it went wrong. This lab lets you step through a short RISC-V program and see how each instruction changes the program counter, registers and memory.
+
+Set a breakpoint, step backward through a function call or save a trace to replay offline.
 
 ## Run your own assembly
 
