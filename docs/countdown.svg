@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 993 402" width="993" height="402" role="img" aria-labelledby="title desc">
+<title id="title">Countdown pipeline: cycles 4–8 and 16–22</title>
+<desc id="desc">Cells are instruction addresses, not register contents. The branch in cycle six discards two fetched instructions. In cycle 18 a load-use hazard holds address 24 in decode, leaving execution empty in cycle 19. It reaches write-back in cycle 22.</desc>
+<rect x="0" y="0" width="993" height="402" rx="0" fill="white" stroke="none" stroke-width="1"/>
+<text x="25" y="29" text-anchor="start" font-size="21" font-family="Arial, Liberation Sans, sans-serif" fill="#17243a" font-weight="bold">Instruction address by stage</text>
+<text x="970" y="29" text-anchor="end" font-size="17" font-family="Consolas, Liberation Mono, monospace" fill="#19599a">Countdown   /   13 instructions in 22 cycles</text>
+<text x="25" y="76" text-anchor="start" font-size="17" font-family="Consolas, Liberation Mono, monospace" fill="#17243a" font-weight="bold">Cycle</text>
+<text x="25" y="114" text-anchor="start" font-size="18" font-family="Arial, Liberation Sans, sans-serif" fill="#17243a">Fetch</text>
+<text x="25" y="153" text-anchor="start" font-size="18" font-family="Arial, Liberation Sans, sans-serif" fill="#17243a">Decode</text>
+<text x="25" y="192" text-anchor="start" font-size="18" font-family="Arial, Liberation Sans, sans-serif" fill="#17243a">Execute</text>
+<text x="25" y="231" text-anchor="start" font-size="18" font-family="Arial, Liberation Sans, sans-serif" fill="#17243a">Memory</text>
+<text x="25" y="270" text-anchor="start" font-size="18" font-family="Arial, Liberation Sans, sans-serif" fill="#17243a">Write-back</text>
+<text x="186" y="76" text-anchor="middle" font-size="19" font-family="Consolas, Liberation Mono, monospace" fill="#17243a" font-weight="bold">4</text>
+<rect x="156" y="90" width="60" height="35" rx="0" fill="#e9eff4" stroke="none" stroke-width="1.5"/>
+<text x="186" y="114" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">12</text>
+<rect x="156" y="129" width="60" height="35" rx="0" fill="#e9eff4" stroke="none" stroke-width="1.5"/>
+<text x="186" y="153" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">8</text>
+<rect x="156" y="168" width="60" height="35" rx="0" fill="#e9eff4" stroke="none" stroke-width="1.5"/>
+<text x="186" y="192" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">4</text>
+<rect x="156" y="207" width="60" height="35" rx="0" fill="#e9eff4" stroke="none" stroke-width="1.5"/>
+<text x="186" y="231" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">0</text>
+<rect x="156" y="246" width="60" height="35" rx="0" fill="#f7f8fa" stroke="none" stroke-width="1.5"/>
+<text x="186" y="270" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">·</text>
+<text x="250" y="76" text-anchor="middle" font-size="19" font-family="Consolas, Liberation Mono, monospace" fill="#17243a" font-weight="bold">5</text>
+<rect x="220" y="90" width="60" height="35" rx="0" fill="#e9eff4" stroke="none" stroke-width="1.5"/>
+<text x="250" y="114" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">16</text>
+<rect x="220" y="129" width="60" height="35" rx="0" fill="#e9eff4" stroke="none" stroke-width="1.5"/>
+<text x="250" y="153" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">12</text>
+<rect x="220" y="168" width="60" height="35" rx="0" fill="#e9eff4" stroke="none" stroke-width="1.5"/>
+<text x="250" y="192" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">8</text>
+<rect x="220" y="207" width="60" height="35" rx="0" fill="#e9eff4" stroke="none" stroke-width="1.5"/>
+<text x="250" y="231" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">4</text>
+<rect x="220" y="246" width="60" height="35" rx="0" fill="#e9eff4" stroke="none" stroke-width="1.5"/>
+<text x="250" y="270" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">0</text>
+<text x="314" y="76" text-anchor="middle" font-size="19" font-family="Consolas, Liberation Mono, monospace" fill="#17243a" font-weight="bold">6</text>
+<rect x="284" y="90" width="60" height="35" rx="0" fill="#ffe0d4" stroke="#9a341e" stroke-width="1.5"/>
+<text x="314" y="114" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#9a341e" font-weight="bold">20</text>
+<path d="M288 121 L340 94" fill="none" stroke="#9a341e" stroke-width="2" stroke-linejoin="round"/>
+<rect x="284" y="129" width="60" height="35" rx="0" fill="#ffe0d4" stroke="#9a341e" stroke-width="1.5"/>
+<text x="314" y="153" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#9a341e" font-weight="bold">16</text>
+<path d="M288 160 L340 133" fill="none" stroke="#9a341e" stroke-width="2" stroke-linejoin="round"/>
+<rect x="284" y="168" width="60" height="35" rx="0" fill="#e9eff4" stroke="none" stroke-width="1.5"/>
+<text x="314" y="192" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">12</text>
+<rect x="284" y="207" width="60" height="35" rx="0" fill="#e9eff4" stroke="none" stroke-width="1.5"/>
+<text x="314" y="231" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">8</text>
+<rect x="284" y="246" width="60" height="35" rx="0" fill="#e9eff4" stroke="none" stroke-width="1.5"/>
+<text x="314" y="270" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">4</text>
+<text x="378" y="76" text-anchor="middle" font-size="19" font-family="Consolas, Liberation Mono, monospace" fill="#17243a" font-weight="bold">7</text>
+<rect x="348" y="90" width="60" height="35" rx="0" fill="#e9eff4" stroke="none" stroke-width="1.5"/>
+<text x="378" y="114" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">4</text>
+<rect x="348" y="129" width="60" height="35" rx="0" fill="#f7f8fa" stroke="none" stroke-width="1.5"/>
+<text x="378" y="153" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">·</text>
+<rect x="348" y="168" width="60" height="35" rx="0" fill="#f7f8fa" stroke="none" stroke-width="1.5"/>
+<text x="378" y="192" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">·</text>
+<rect x="348" y="207" width="60" height="35" rx="0" fill="#e9eff4" stroke="none" stroke-width="1.5"/>
+<text x="378" y="231" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">12</text>
+<rect x="348" y="246" width="60" height="35" rx="0" fill="#e9eff4" stroke="none" stroke-width="1.5"/>
+<text x="378" y="270" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">8</text>
+<text x="442" y="76" text-anchor="middle" font-size="19" font-family="Consolas, Liberation Mono, monospace" fill="#17243a" font-weight="bold">8</text>
+<rect x="412" y="90" width="60" height="35" rx="0" fill="#e9eff4" stroke="none" stroke-width="1.5"/>
+<text x="442" y="114" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">8</text>
+<rect x="412" y="129" width="60" height="35" rx="0" fill="#e9eff4" stroke="none" stroke-width="1.5"/>
+<text x="442" y="153" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">4</text>
+<rect x="412" y="168" width="60" height="35" rx="0" fill="#f7f8fa" stroke="none" stroke-width="1.5"/>
+<text x="442" y="192" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">·</text>
+<rect x="412" y="207" width="60" height="35" rx="0" fill="#f7f8fa" stroke="none" stroke-width="1.5"/>
+<text x="442" y="231" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">·</text>
+<rect x="412" y="246" width="60" height="35" rx="0" fill="#e9eff4" stroke="none" stroke-width="1.5"/>
+<text x="442" y="270" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">12</text>
+<text x="556" y="76" text-anchor="middle" font-size="19" font-family="Consolas, Liberation Mono, monospace" fill="#17243a" font-weight="bold">16</text>
+<rect x="526" y="90" width="60" height="35" rx="0" fill="#e9eff4" stroke="none" stroke-width="1.5"/>
+<text x="556" y="114" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">20</text>
+<rect x="526" y="129" width="60" height="35" rx="0" fill="#e9eff4" stroke="none" stroke-width="1.5"/>
+<text x="556" y="153" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">16</text>
+<rect x="526" y="168" width="60" height="35" rx="0" fill="#e9eff4" stroke="none" stroke-width="1.5"/>
+<text x="556" y="192" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">12</text>
+<rect x="526" y="207" width="60" height="35" rx="0" fill="#e9eff4" stroke="none" stroke-width="1.5"/>
+<text x="556" y="231" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">8</text>
+<rect x="526" y="246" width="60" height="35" rx="0" fill="#e9eff4" stroke="none" stroke-width="1.5"/>
+<text x="556" y="270" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">4</text>
+<text x="620" y="76" text-anchor="middle" font-size="19" font-family="Consolas, Liberation Mono, monospace" fill="#17243a" font-weight="bold">17</text>
+<rect x="590" y="90" width="60" height="35" rx="0" fill="#e9eff4" stroke="none" stroke-width="1.5"/>
+<text x="620" y="114" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">24</text>
+<rect x="590" y="129" width="60" height="35" rx="0" fill="#e9eff4" stroke="none" stroke-width="1.5"/>
+<text x="620" y="153" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">20</text>
+<rect x="590" y="168" width="60" height="35" rx="0" fill="#e9eff4" stroke="none" stroke-width="1.5"/>
+<text x="620" y="192" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">16</text>
+<rect x="590" y="207" width="60" height="35" rx="0" fill="#e9eff4" stroke="none" stroke-width="1.5"/>
+<text x="620" y="231" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">12</text>
+<rect x="590" y="246" width="60" height="35" rx="0" fill="#e9eff4" stroke="none" stroke-width="1.5"/>
+<text x="620" y="270" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">8</text>
+<text x="684" y="76" text-anchor="middle" font-size="19" font-family="Consolas, Liberation Mono, monospace" fill="#17243a" font-weight="bold">18</text>
+<rect x="654" y="90" width="60" height="35" rx="0" fill="#f7f8fa" stroke="none" stroke-width="1.5"/>
+<text x="684" y="114" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">·</text>
+<rect x="654" y="129" width="60" height="35" rx="0" fill="#c0e1ff" stroke="#19599a" stroke-width="1.5"/>
+<text x="684" y="153" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#19599a" font-weight="bold">24</text>
+<rect x="654" y="168" width="60" height="35" rx="0" fill="#e9eff4" stroke="none" stroke-width="1.5"/>
+<text x="684" y="192" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">20</text>
+<rect x="654" y="207" width="60" height="35" rx="0" fill="#e9eff4" stroke="none" stroke-width="1.5"/>
+<text x="684" y="231" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">16</text>
+<rect x="654" y="246" width="60" height="35" rx="0" fill="#e9eff4" stroke="none" stroke-width="1.5"/>
+<text x="684" y="270" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">12</text>
+<text x="748" y="76" text-anchor="middle" font-size="19" font-family="Consolas, Liberation Mono, monospace" fill="#17243a" font-weight="bold">19</text>
+<rect x="718" y="90" width="60" height="35" rx="0" fill="#f7f8fa" stroke="none" stroke-width="1.5"/>
+<text x="748" y="114" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">·</text>
+<rect x="718" y="129" width="60" height="35" rx="0" fill="#c0e1ff" stroke="#19599a" stroke-width="1.5"/>
+<text x="748" y="153" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#19599a" font-weight="bold">24</text>
+<rect x="718" y="168" width="60" height="35" rx="0" fill="#f7f8fa" stroke="none" stroke-width="1.5"/>
+<text x="748" y="192" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">·</text>
+<rect x="718" y="207" width="60" height="35" rx="0" fill="#e9eff4" stroke="none" stroke-width="1.5"/>
+<text x="748" y="231" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">20</text>
+<rect x="718" y="246" width="60" height="35" rx="0" fill="#e9eff4" stroke="none" stroke-width="1.5"/>
+<text x="748" y="270" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">16</text>
+<text x="812" y="76" text-anchor="middle" font-size="19" font-family="Consolas, Liberation Mono, monospace" fill="#17243a" font-weight="bold">20</text>
+<rect x="782" y="90" width="60" height="35" rx="0" fill="#f7f8fa" stroke="none" stroke-width="1.5"/>
+<text x="812" y="114" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">·</text>
+<rect x="782" y="129" width="60" height="35" rx="0" fill="#f7f8fa" stroke="none" stroke-width="1.5"/>
+<text x="812" y="153" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">·</text>
+<rect x="782" y="168" width="60" height="35" rx="0" fill="#e9eff4" stroke="none" stroke-width="1.5"/>
+<text x="812" y="192" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">24</text>
+<rect x="782" y="207" width="60" height="35" rx="0" fill="#f7f8fa" stroke="none" stroke-width="1.5"/>
+<text x="812" y="231" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">·</text>
+<rect x="782" y="246" width="60" height="35" rx="0" fill="#e9eff4" stroke="none" stroke-width="1.5"/>
+<text x="812" y="270" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">20</text>
+<text x="876" y="76" text-anchor="middle" font-size="19" font-family="Consolas, Liberation Mono, monospace" fill="#17243a" font-weight="bold">21</text>
+<rect x="846" y="90" width="60" height="35" rx="0" fill="#f7f8fa" stroke="none" stroke-width="1.5"/>
+<text x="876" y="114" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">·</text>
+<rect x="846" y="129" width="60" height="35" rx="0" fill="#f7f8fa" stroke="none" stroke-width="1.5"/>
+<text x="876" y="153" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">·</text>
+<rect x="846" y="168" width="60" height="35" rx="0" fill="#f7f8fa" stroke="none" stroke-width="1.5"/>
+<text x="876" y="192" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">·</text>
+<rect x="846" y="207" width="60" height="35" rx="0" fill="#e9eff4" stroke="none" stroke-width="1.5"/>
+<text x="876" y="231" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">24</text>
+<rect x="846" y="246" width="60" height="35" rx="0" fill="#f7f8fa" stroke="none" stroke-width="1.5"/>
+<text x="876" y="270" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">·</text>
+<text x="940" y="76" text-anchor="middle" font-size="19" font-family="Consolas, Liberation Mono, monospace" fill="#17243a" font-weight="bold">22</text>
+<rect x="910" y="90" width="60" height="35" rx="0" fill="#f7f8fa" stroke="none" stroke-width="1.5"/>
+<text x="940" y="114" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">·</text>
+<rect x="910" y="129" width="60" height="35" rx="0" fill="#f7f8fa" stroke="none" stroke-width="1.5"/>
+<text x="940" y="153" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">·</text>
+<rect x="910" y="168" width="60" height="35" rx="0" fill="#f7f8fa" stroke="none" stroke-width="1.5"/>
+<text x="940" y="192" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">·</text>
+<rect x="910" y="207" width="60" height="35" rx="0" fill="#f7f8fa" stroke="none" stroke-width="1.5"/>
+<text x="940" y="231" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">·</text>
+<rect x="910" y="246" width="60" height="35" rx="0" fill="#e9eff4" stroke="none" stroke-width="1.5"/>
+<text x="940" y="270" text-anchor="middle" font-size="20" font-family="Consolas, Liberation Mono, monospace" fill="#213c59">24</text>
+<text x="498" y="78" text-anchor="middle" font-size="22" font-family="Consolas, Liberation Mono, monospace" fill="#17243a">…</text>
+<text x="498" y="190" text-anchor="middle" font-size="22" font-family="Consolas, Liberation Mono, monospace" fill="#17243a">…</text>
+<text x="24" y="325" text-anchor="start" font-size="19" font-family="Arial, Liberation Sans, sans-serif" fill="#9a341e" font-weight="bold">Cycle 6    Branch taken</text>
+<text x="24" y="355" text-anchor="start" font-size="18" font-family="Arial, Liberation Sans, sans-serif" fill="#17243a">Discard addresses 16 and 20.</text>
+<text x="24" y="381" text-anchor="start" font-size="18" font-family="Arial, Liberation Sans, sans-serif" fill="#17243a">Fetch the loop again at address 4.</text>
+<text x="533" y="325" text-anchor="start" font-size="19" font-family="Arial, Liberation Sans, sans-serif" fill="#19599a" font-weight="bold">Cycles 18–19    Waiting for a load</text>
+<text x="533" y="355" text-anchor="start" font-size="18" font-family="Arial, Liberation Sans, sans-serif" fill="#17243a">Address 24 stays in decode for a second cycle.</text>
+<text x="533" y="381" text-anchor="start" font-size="18" font-family="Arial, Liberation Sans, sans-serif" fill="#17243a">The execute stage is empty in cycle 19.</text>
+</svg>
