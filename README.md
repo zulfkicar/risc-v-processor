@@ -1,14 +1,16 @@
-# RISC-V Processor
+# Simulation of a Single-Cycle and a Five-Stage RISC-V Processor
 
-*Semester project for CE-222 · Computer Organization and Assembly Language*
+**Semester Project · CE-222 Computer Organization and Assembly Language**
 
-An assembly instruction looks like one operation, but the processor has to read it, find its inputs, do the calculation and store the result. I built a simulator to follow those steps and see what happens when several instructions need the same register.
+Consider two instructions in a row: the first loads a number from memory and the second immediately uses it. On a single-cycle processor the load is finished before the second instruction starts. In a pipeline, the second instruction can reach the execution stage before the number is available.
+
+I built a simulator to run the same RISC-V assembly program on both processors. It shows how each instruction is encoded, when a result reaches a register and why the pipeline sometimes has to wait.
 
 [Open the simulator](https://zulfkicar.github.io/risc-v-processor/) or download the repository and open [index.html](index.html) offline.
 
 ## One program, two processors
 
-The built-in countdown runs **13 instructions**. A single-cycle processor finishes one instruction each cycle. A five-stage pipeline overlaps their work, but it sometimes has to wait for a value or discard instructions after a branch. This example takes **22 cycles** in the pipeline. Both modes produce the same sum.
+The built-in countdown runs **13 instructions**. A single-cycle processor finishes one instruction each cycle. A five-stage pipeline overlaps their work, but it sometimes has to wait for a value or discard instructions after a branch. This example takes **22 cycles** in the pipeline. Both compute 3 + 2 + 1, store 6 at byte address 64 and load it into register `x3`.
 
 The cycle count tells us where the pipeline waited. It doesn’t tell us which processor would finish sooner in seconds, because their clocks could run at different speeds.
 
@@ -29,7 +31,7 @@ Choose **Five-stage pipeline** and press **Cycle** to advance one clock. Each in
 
 ![Instruction addresses by cycle. The branch discards addresses 16 and 20 at cycle 6. Address 24 stays in decode through cycle 19.](docs/countdown.svg)
 
-The numbers are instruction addresses from the [countdown](examples/countdown.json). Read each column from top to bottom to see which instructions are in flight. The diagram shows two sections of the [pipeline trace](src/pipeline.js). For a similar view of how instructions overlap, see [Ripes](https://github.com/mortbopet/Ripes).
+The numbers in the cycle diagram are instruction addresses from the [countdown](examples/countdown.json). Read each column from top to bottom to see which instructions are in flight. The diagram shows two sections of the [pipeline trace](src/pipeline.js). For a similar view of how instructions overlap, see [Ripes](https://github.com/mortbopet/Ripes).
 
 Watch the countdown at three points.
 
